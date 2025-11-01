@@ -20,21 +20,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.trafficcontrolapp.Ui2.ui.theme.TrafficControlAppTheme
-
-// Renkler
-private val DarkBg = Color(0xFF0F172A)
-private val CardBg = Color(0xFF1E293B)
-private val AccentBlue = Color(0xFF38BDF8)
-private val TextWhite = Color.White
-private val TextGray = Color(0xFF94A3B8)
-private val PositiveGreen = Color(0xFF22C55E)
-private val NegativeRed = Color(0xFFEF4444)
 
 // Veri Sınıfı
 data class Inspection(
@@ -138,26 +128,6 @@ fun SearchAndFilterSection() {
     }
 }
 
-@Composable
-fun CustomFilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    val backgroundColor = if (selected) AccentBlue else CardBg
-    val contentColor = if (selected) DarkBg else TextGray
-
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(backgroundColor)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-    ) {
-        Text(
-            text = label,
-            color = contentColor,
-            fontWeight = FontWeight.Bold,
-            fontSize = 14.sp
-        )
-    }
-}
 
 @Composable
 fun InspectionList(inspections: List<Inspection>) {
@@ -218,7 +188,7 @@ fun ViolationStatus(detected: Boolean) {
     ) {
         Text(
             text = text,
-            color = Color.White,
+            color = TextWhite,
             fontWeight = FontWeight.Bold,
             fontSize = 10.sp,
         )
