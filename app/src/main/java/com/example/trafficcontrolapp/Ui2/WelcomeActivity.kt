@@ -40,7 +40,7 @@ import java.util.Date
 import java.util.Locale
 
 // Yinelenen tüm renk ve fonksiyon tanımları kaldırıldı.
-// Ortak bileşenler artık CommonComposables.kt dosyasından geliyor.
+// Ortak bileşenler ve renkler artık CommonComposables.kt dosyasından okunuyor.
 
 // Veri Sınıfı
 data class DistrictInfo(val name: String, val dailyInspections: Int, val activeTeams: Int)
