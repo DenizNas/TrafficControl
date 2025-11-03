@@ -13,6 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
-!/trafikdenetleme_backend/
-!/trafikdenetleme_backend/**
+
 
