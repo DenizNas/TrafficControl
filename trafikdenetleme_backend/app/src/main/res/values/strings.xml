@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">TrafficControlApp</string>
+    <string name="title_activity_login">LoginActivity</string>
+    <string name="title_activity_auth">AuthActivity</string>
+    <string name="title_activity_welcome">WelcomeActivity</string>
+    <string name="title_activity_inspection">InspectionActivity</string>
+</resources>

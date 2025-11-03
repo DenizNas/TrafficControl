@@ -1,0 +1,46 @@
+# version satırını kaldırıyoruz, yeni docker compose'da gerek yok.
+services:
+  db:
+    image: postgres:13
+    container_name: trafik_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=kullanici_adin
+      - POSTGRES_PASSWORD=sifren
+      - POSTGRES_DB=trafik_denetleme_db
+    ports:
+      - "5432:5432"
+    # --- YENİ EKLENEN KISIM BAŞLANGIÇ ---
+    # Bu, veritabanının "sağlıklı" olup olmadığını kontrol eder
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kullanici_adin -d trafik_denetleme_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    # --- YENİ EKLENEN KISIM BİTİŞ ---
+
+  api:
+    container_name: trafik_api
+    build: .
+    volumes:
+      - ./app:/code/app
+      # --- YENİ EKLENEN SATIR ---
+      # Container içindeki /code/uploads klasörünü,
+      # benim bilgisayarımdaki (proje ana dizinindeki) ./uploads klasörüne bağla.
+      - ./uploads:/code/uploads
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://kullanici_adin:sifren@db/trafik_denetleme_db
+    # --- DEĞİŞEN KISIM BAŞLANGIÇ ---
+    # Artık sadece db'nin başlamasını değil, "sağlıklı" olmasını bekliyoruz.
+    depends_on:
+      db:
+        condition: service_healthy
+    # --- DEĞİŞEN KISIM BİTİŞ ---
+
+volumes:
+  postgres_data:
